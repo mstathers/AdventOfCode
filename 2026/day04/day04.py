@@ -13,8 +13,20 @@ def part1(barcodes: list) -> int:
         logger.debug("=================")
         logger.debug(f"{barcode}")
         logger.debug("=================")
+
+        # We only really need to sub in the colours that already exist in the
+        # barcode, otherwise we're wasting our time.
+        uniq_colours = set(barcode)
+        uniq_colours.discard("?")
+        logger.debug(f"unique colours in barcode: {uniq_colours}")
+
+        # If it's all ? or just one colour, we can shortcut.
+        if len(uniq_colours) <= 1:
+            total_instructions += 1
+            continue
+
         # slice the front of the barcode in increasing chunks to get an instruction to check.
-        for i in range(1, len(barcode)+1):
+        for i in range(len(uniq_colours), len(barcode)+1):
             valid_instruction = 0
             instruction = barcode[:i]
 
@@ -25,16 +37,6 @@ def part1(barcodes: list) -> int:
             # If our instructions contain a wildcard "?" character, we need to
             # check iterations of the instruction.
             if "?" in instruction:
-                # We only really need to sub in the colours that already exist in the
-                # barcode, otherwise we're wasting our time.
-                uniq_colours = set(barcode)
-                uniq_colours.discard("?")
-                logger.debug(f"unique colours in barcode: {uniq_colours}")
-
-                # If it's all ? or just one colour, we can shortcut.
-                if len(uniq_colours) <= 1:
-                    total_instructions += 1
-                    break
 
                 wildcard_instruction_variants = generate_wildcard_instruction_permutations(instruction, uniq_colours)
                 logger.debug(f"total variants: {len(wildcard_instruction_variants)}")
@@ -131,4 +133,4 @@ if __name__ == '__main__':
     with open('test-input.txt') as file:
         puzzle_lines = file.read().splitlines()
     logger.info(part1(puzzle_lines))
-    logger.info(part2(puzzle_lines))
+    #logger.info(part2(puzzle_lines))
