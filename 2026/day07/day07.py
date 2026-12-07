@@ -24,9 +24,13 @@ def part1(puzzle_lines: list[str]) -> tuple[int, int]:
         """
         Part2
 
-        Turns out it looks like we need a system of linear equations. We get to the point where we need A to solve B, and B to solve C, and C to solve A. Perhaps https://docs.sympy.org/latest/modules/solvers/solveset.html#sympy.solvers.solveset.linsolve
+        Turns out it looks like we need a system of linear equations. We get to
+        the point where we need A to solve B, and B to solve C, and C to solve
+        A. Perhaps:
+        https://docs.sympy.org/latest/modules/solvers/solveset.html#sympy.solvers.solveset.linsolve
 
-        The following is what I put together up until the realization about what is actually required.
+        The following is what I put together up until the realization about
+        what is actually required.
 
         Was using this sample input:
 
